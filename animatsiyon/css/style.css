@@ -1,0 +1,155 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: Arial, sans-serif;
+}
+
+body {
+  background: linear-gradient(120deg,#4b0000,#000);
+  color: #fff;
+  overflow-x: hidden;
+}
+
+/* HEADER */
+header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 20px 60px;
+}
+
+nav a {
+  margin-left: 25px;
+  color: #fff;
+  text-decoration: none;
+  position: relative;
+}
+
+nav a::after {
+  content: "";
+  width: 0;
+  height: 2px;
+  background: red;
+  position: absolute;
+  bottom: -5px;
+  left: 0;
+  transition: .3s;
+}
+
+nav a:hover::after {
+  width: 100%;
+}
+
+/* HOME */
+.home {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  padding: 0 60px;
+  position: relative;
+}
+
+.content {
+  max-width: 480px;
+}
+
+.title {
+  font-size: 50px;
+  animation: slideLeft 1s ease forwards;
+}
+
+.desc {
+  color: red;
+  font-size: 22px;
+  margin: 10px 0;
+  animation: fadeUp 1s ease forwards;
+  animation-delay: .4s;
+  opacity: 0;
+}
+
+.text {
+  margin: 15px 0;
+  animation: fadeUp 1s ease forwards;
+  animation-delay: .7s;
+  opacity: 0;
+}
+
+.buttons {
+  margin-top: 20px;
+}
+
+.btn {
+  padding: 12px 28px;
+  border-radius: 30px;
+  border: none;
+  background: red;
+  color: white;
+  cursor: pointer;
+  transition: .3s;
+}
+
+.btn-outline {
+  background: transparent;
+  border: 2px solid red;
+  margin-left: 10px;
+}
+
+.btn:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 10px 25px rgba(255,0,0,.5);
+}
+
+/* IMAGES */
+.imageSet img {
+  height: 420px;
+  position: absolute;
+  right: 60px;
+  bottom: 40px;
+  transform: scale(0) translateY(60px);
+  animation: popUp 1s ease forwards;
+  animation-delay: calc(var(--i) * .35s);
+}
+
+/* ANIMATIONS */
+@keyframes popUp {
+  to {
+    transform: scale(1) translateY(0);
+  }
+}
+
+@keyframes slideLeft {
+  from {
+    transform: translateX(-120px);
+    opacity: 0;
+  }
+  to {
+    transform: translateX(0);
+    opacity: 1;
+  }
+}
+
+@keyframes fadeUp {
+  from {
+    transform: translateY(40px);
+    opacity: 0;
+  }
+  to {
+    transform: translateY(0);
+    opacity: 1;
+  }
+}
+
+/* RESPONSIVE */
+@media(max-width: 900px){
+  .home {
+    flex-direction: column;
+    padding-top: 120px;
+  }
+
+  .imageSet img {
+    position: relative;
+    right: 0;
+    height: 300px;
+  }
+}
